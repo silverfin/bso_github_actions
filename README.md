@@ -176,8 +176,7 @@ _Description:_
 Runs the liquid tests of the reconciliation texts and account templates a PR changes (a PR that only
 changes shared parts skips the tests), grouped per firm and run in parallel. `test-templates`
 refreshes `CONFIG_JSON` as its own first step: `secrets.*` is snapshotted when a run is created, so a
-refresh in a separate job would never reach the tests. Used by every market. `run_tests_inline_auth.yml`
-is an identical copy under the old name, kept only until every market caller has switched.
+refresh in a separate job would never reach the tests. Used by every market.
 
 _Behaviour:_
 
