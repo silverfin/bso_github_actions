@@ -113,9 +113,8 @@ read it and the topic file for the workflow you're editing (see its `INDEX.md`).
    snapshot even within the same job. The secret context itself doesn't update mid-run; only a
    local write-back does. `needs: some-refresher-job` does NOT imply your job reads the
    refreshed value either, even if that job runs first: a separate job still loads the
-   run-creation snapshot. That is why the old `run_tests.yml` (separate `check-auth` job, since
-   removed) was replaced by `run_tests_inline_auth.yml`, whose `test-templates` refreshes as its
-   own first step.
+   run-creation snapshot. That is why `run_tests.yml` dropped its separate `check-auth` job: its
+   `test-templates` refreshes as its own first step.
 
    **A `concurrency:` group does NOT fix a stale-snapshot race between two runs** - it is the
    obvious-looking fix and it does not work. Serializing makes the second run *wait*, but its
@@ -123,7 +122,7 @@ read it and the topic file for the workflow you're editing (see its `INDEX.md`).
    the first run's write. The winner's write is reverted just as silently, only later. For a
    read-whole-blob/write-whole-blob secret the workable pattern is **detect and refuse**: check
    for other writers and fail loudly, rather than queueing behind them. A queue does work when
-   the thing that waits is what *creates* the next run: `run_tests_inline_auth.yml`'s
+   the thing that waits is what *creates* the next run: `run_tests.yml`'s
    `rerun-losing-run` helpers share one `queue: max` group and each holds it until its re-run
    has written `CONFIG_JSON` back, so the next re-run is created (and snapshots) after that write.
 
