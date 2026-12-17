@@ -281,7 +281,8 @@ jobs:
               continue
             fi
 
-            DIRS=$(git diff --name-only "origin/${BASE}...origin/${REF}" 2>/dev/null | grep -oE "${PATTERN}" | sort -u || true)
+            # -z: git quotes a path with non-ASCII, '"' or '\' in it, which would miss PATTERN's '^'
+            DIRS=$(git diff -z --name-only "origin/${BASE}...origin/${REF}" 2>/dev/null | tr '\0' '\n' | grep -oE "${PATTERN}" | sort -u || true)
             if [ -z "${DIRS}" ]; then
               echo "PR #${NUM}: no template changes vs ${BASE}."
               echo "::endgroup::"
